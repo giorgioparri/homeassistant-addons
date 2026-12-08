@@ -5,6 +5,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.16] - 2026-12-08
+
+### Changed
+- Updated Bambu Studio to 02.09.02.65 (from 02.09.02.62).
+- The image now uses Bambu Studio's Ubuntu 24.04 build, the same Ubuntu release the image itself runs on, instead of the Ubuntu 22.04 build chosen in 0.1.13. Nothing changes in how the App works.
+
+### Fixed
+- Bambu Studio 02.09.02.65's Ubuntu 22.04 build needs a system library the image does not have, so with it the slicer would not start at all and every slice would fail. Using the 24.04 build avoids this, and the daily check for new Bambu Studio releases now looks for that build too.
+
 ## [0.1.15] - 2026-11-24
 - Bump Bambu Studio from 02.09.01.70 to 02.09.02.62.
 
@@ -75,7 +84,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [0.1.3]
 - Fork from https://github.com/griffinmartin/ha-app-bambu-studio-api.
 
-[Unreleased]: https://github.com/giorgioparri/homeassistant-addons/compare/bambu-studio-api-v0.1.15...HEAD
+[Unreleased]: https://github.com/giorgioparri/homeassistant-addons/compare/bambu-studio-api-v0.1.16...HEAD
+[0.1.16]: https://github.com/giorgioparri/homeassistant-addons/compare/bambu-studio-api-v0.1.15...bambu-studio-api-v0.1.16
 [0.1.15]: https://github.com/giorgioparri/homeassistant-addons/compare/bambu-studio-api-v0.1.14...bambu-studio-api-v0.1.15
 [0.1.14]: https://github.com/giorgioparri/homeassistant-addons/compare/bambu-studio-api-v0.1.13...bambu-studio-api-v0.1.14
 [0.1.13]: https://github.com/giorgioparri/homeassistant-addons/compare/bambu-studio-api-v0.1.12...bambu-studio-api-v0.1.13
