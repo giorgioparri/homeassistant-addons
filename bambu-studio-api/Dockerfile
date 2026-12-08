@@ -6,13 +6,14 @@
 #   1) `build`: fetch upstream maziggy/orca-slicer-api at the commit pinned in
 #      UPSTREAM_SHA (bambuddy/profile-resolver branch), download the Bambu Studio
 #      AppImage, extract it, and `npm run build` the Node wrapper.
-#   2) Runtime: Ubuntu 22.04 + Node 22 + s6-overlay + bashio. Stays on 22.04
-#      because BambuStudio links against libwebkit2gtk-4.0, which Ubuntu 24.04
-#      no longer ships.
+#   2) Runtime: Ubuntu 24.04 + Node 22 + s6-overlay + bashio, running the
+#      Ubuntu 24.04 AppImage. The AppImage links against system libraries of
+#      the release it was built on, so its variant must match the runtime:
+#      02.09.02.65's 22.04 build needs libtiff.so.5, which 24.04 does not ship.
 #
 # amd64 only: BambuLab does not publish an official ARM64 AppImage and the
 # upstream Dockerfile.bambu-studio fails fast on arm64 — we mirror that here.
-ARG BAMBU_VERSION=02.09.02.62
+ARG BAMBU_VERSION=02.09.02.65
 # Pinned by commit, not by branch name: the builder shares a GHA layer cache, so
 # cloning a moving branch could reuse a stale layer and ship the old wrapper.
 # Changing this value is what invalidates that layer.
@@ -37,16 +38,17 @@ RUN git init -q . \
     && git remote add origin https://github.com/maziggy/orca-slicer-api.git \
     && git fetch -q --depth 1 origin "${UPSTREAM_SHA}" \
     && git checkout -q FETCH_HEAD
-# Ubuntu 22.04 build, matched by name: 02.09 renamed the asset from
-# BambuStudio_ubuntu-22.04-* / BambuStudio_ubuntu22.04-* to BambuStudio_ubu22_*.
-# Same pattern as upstream's Dockerfile.bambu-studio.
+# Ubuntu 24.04 build, matched by name, the same variant as the runtime stage.
+# The asset name changes between releases (BambuStudio_ubu24-* in 02.09.02.62,
+# BambuStudio_ubuntu24.04-* in 02.09.02.65, plus the older ubuntu-24.04- and
+# ubu24_ forms); the pattern accepts every one of them.
 RUN echo "Downloading BambuStudio v${BAMBU_VERSION}..." \
     && APPIMAGE_URL=$(curl -s "https://api.github.com/repos/bambulab/BambuStudio/releases/tags/v${BAMBU_VERSION}" \
         | jq -r '.assets[].browser_download_url' \
-        | grep -E '/BambuStudio_ubu(ntu)?-?22(\.04)?[-_][^/]*\.AppImage$' \
+        | grep -E '/BambuStudio_ubu(ntu)?-?24(\.04)?[-_][^/]*\.AppImage$' \
         | head -n1) \
     && if [ -z "${APPIMAGE_URL}" ]; then \
-        echo "ERROR: No Ubuntu 22.04 AppImage found for v${BAMBU_VERSION}. Check https://github.com/bambulab/BambuStudio/releases/tag/v${BAMBU_VERSION}"; \
+        echo "ERROR: No Ubuntu 24.04 AppImage found for v${BAMBU_VERSION}. Check https://github.com/bambulab/BambuStudio/releases/tag/v${BAMBU_VERSION}"; \
         exit 1; \
     fi \
     && echo "URL: ${APPIMAGE_URL}" \
@@ -71,7 +73,7 @@ LABEL org.opencontainers.image.description="Headless Bambu Studio CLI as a REST 
 LABEL org.opencontainers.image.source="https://github.com/giorgioparri/homeassistant-addons"
 LABEL org.opencontainers.image.authors="giorgioparri"
 LABEL org.opencontainers.image.licenses="MIT AND AGPL-3.0-only"
-# Runtime dependencies: BambuStudio's webkit2gtk-4.0 stack + Node 22 + the
+# Runtime dependencies: BambuStudio's webkit2gtk-4.1 stack + Node 22 + the
 # small set of tools we need for s6/bashio bootstrap.
 RUN apt-get update \
     && apt-get upgrade -y \
