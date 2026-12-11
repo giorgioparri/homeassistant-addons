@@ -213,14 +213,17 @@ Once connected to the VPN, your remote device is on the LAN and can reach BamBud
 2. Go to **Virtual Printers** and create a new printer.
 3. Note the IP, serial number and access code assigned to the virtual printer.
 
-### Step 2 — Download the CA certificate
+### Step 2 — Add the CA certificate to BambuStudio
 
-1. In BamBuddy go to **Settings → Virtual Printer**.
-2. Download the **CA Certificate** (`bambuddy-virtual-printer-ca.crt`).
+In BamBuddy go to **Settings → Virtual Printer**. There are two ways to add the certificate.
 
-### Step 3 — Add the certificate to BambuStudio
+**With the script (recommended).** Download the script for your system: a `.cmd` for Windows, a `.sh` for Linux and macOS. Each one carries this BamBuddy's certificate and adds it to every `printer.cer` of Bambu Studio and OrcaSlicer it finds, Flatpak installs included, keeping a copy of the original file. The Windows script also installs a task that adds the certificate again after slicer updates; on Linux and macOS, run the script again after each slicer update. An AppImage cannot be changed: extract it once and run the script on the extracted folder.
 
-Append the contents of `bambuddy-virtual-printer-ca.crt` to the slicer certificate file.
+**By hand.** Download the **CA Certificate** (`bambuddy-virtual-printer-ca.crt`) and continue with Step 3.
+
+### Step 3 — Add the certificate by hand
+
+Skip this step if you used the script. Otherwise append the contents of `bambuddy-virtual-printer-ca.crt` to the slicer certificate file.
 
 **Standard installation:**
 ```
@@ -243,6 +246,8 @@ or
 1. In BambuStudio go to **Device → Add Printer**.
 2. Select **Add a new Bambu Lab printer**.
 3. Enter the IP, serial number and access code from Step 1.
+
+With authentication enabled in BamBuddy, each user can use their own personal access code instead of the virtual printer's code, so BamBuddy knows who sent each file. The shared code keeps working.
 
 ---
 

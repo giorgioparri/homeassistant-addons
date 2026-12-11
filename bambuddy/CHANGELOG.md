@@ -5,6 +5,26 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-12
+
+### Changed
+- Updated BamBuddy to 1.4.0 (from 1.3.2), a large release: 62 new features, 12 changes, 103 fixes and three security updates. New: support for the Bambu Lab P3C and its seven-slot AMS 3P, much more for the H3C, a To do list of everything the queue waits on, job labels for order numbers, an MCP endpoint for AI assistants, network Brother QL label printing, AMS drying with each filament's own Bambu Studio settings, and slicing and printing of mixed-colour files from Bambu Studio. New tables and columns are added automatically; there are no breaking API changes.
+
+  Full upstream release notes: https://github.com/maziggy/bambuddy/releases/tag/v1.4.0
+
+- **Update the Bambu Studio API App to 0.1.17** if you slice from BamBuddy. It keeps tree supports and the prime tower, slices for a High Flow nozzle, reports a multi-colour print's whole filament and handles mixed-colour files. BamBuddy 1.4.0 works with 0.1.16 as well, but without these.
+- **Printers can appear in Home Assistant without YAML.** Turn on Home Assistant discovery in BamBuddy's MQTT relay settings and each printer, with its AMS units, shows up as an MQTT device. It is off by default and read-only.
+- **Virtual printers in Archive mode now use File Manager mode.** Files sent from the slicer go to a shared Virtual Printer folder in the File Manager, and reach the archive only when they print. The switch happens on the first start; existing archives stay. In Review mode, pending uploads wait at the top of the File Manager page, and approving them needs the library upload permission as well as queue create.
+- **Each user can have a personal access code for virtual printers.** Entered in the slicer instead of the virtual printer's code, it tells BamBuddy who sent the file. The shared code keeps working. Settings → Virtual Printer also offers a script that adds the certificate to the slicer for you, see the documentation.
+- **A virtual H2C of the 2026 kind (serial starting 31B8B) gets a new serial.** Add it in the slicer again once.
+- **A job for one specific printer is refused when its file was sliced for another model.** This was only checked for "Any model" jobs. Such a job already in the queue waits with the reason until you move it.
+- **Billing.** With billing on, a reprint is charged at the spools it prints with, not at the archive's first price. The new charging policy for energy and printer wear leaves charges as they were until you change it.
+- **The interface language is now chosen per browser,** in the account menu. The picker under Settings → General now sets the SpoolBuddy display language.
+- **Smaller changes.** New default colours are added to the colour catalogue; existing ones are never changed, and a default you delete does not come back. SpoolBuddy users should update the SpoolBuddy daemon, and rewrite OpenTag3D tags written as "PETG-", "PLA-C" or "TPU 9", which now read as the base material.
+
+### Fixed
+- **BamBuddy's memory grew by tens of MiB a day.** The upstream image now limits the memory pools it keeps per thread, so a long-running App stays flat. Nothing to do on your side.
+
 ## [1.1.2] - 2026-11-20
 
 ### Changed
@@ -314,7 +334,8 @@ Shortly after the 1.0.11 release, a bug was found in the automatic timezone dete
 - Configurable bind address for multi-IP setups (e.g. IP alias to avoid port conflicts)
 - Configurable timezone and log level
 
-[Unreleased]: https://github.com/giorgioparri/homeassistant-addons/compare/bambuddy-v1.1.2...HEAD
+[Unreleased]: https://github.com/giorgioparri/homeassistant-addons/compare/bambuddy-v1.2.0...HEAD
+[1.2.0]: https://github.com/giorgioparri/homeassistant-addons/compare/bambuddy-v1.1.2...bambuddy-v1.2.0
 [1.1.2]: https://github.com/giorgioparri/homeassistant-addons/compare/bambuddy-v1.1.1...bambuddy-v1.1.2
 [1.1.1]: https://github.com/giorgioparri/homeassistant-addons/compare/bambuddy-v1.1.0...bambuddy-v1.1.1
 [1.1.0]: https://github.com/giorgioparri/homeassistant-addons/compare/bambuddy-v1.0.25...bambuddy-v1.1.0
