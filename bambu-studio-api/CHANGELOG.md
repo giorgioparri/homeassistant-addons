@@ -5,6 +5,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.17] - 2026-12-11
+
+### Changed
+- Updated the slicer API wrapper to the version BamBuddy 1.4.0 asks for. Older versions of this App keep working with BamBuddy 1.4.0, but without the additions listed below; the fixes apply whichever BamBuddy version you run.
+
+### Added
+- Multi-colour projects: BamBuddy 1.4.0 can renumber a project's filament slots, for example to add a physical filament before the mixed colours, and can export the project as a 3MF without slicing it ([maziggy/bambuddy#3919](https://github.com/maziggy/bambuddy/issues/3919)).
+- High Flow nozzles: BamBuddy 1.4.0 can slice for the nozzle actually fitted. Before, every nozzle was sliced as Standard, with Standard flow limits (for example 21 instead of 40 mm³/s on a P2S with a 0.8 nozzle) ([maziggy/bambuddy#3136](https://github.com/maziggy/bambuddy/issues/3136)).
+- Dual-nozzle printers: BamBuddy 1.4.0 can choose which nozzle each filament prints from.
+
+### Fixed
+- Tree supports in projects saved by Bambu Studio older than 2.0 were turned into normal supports when sliced; they are now kept, as in Bambu Studio ([maziggy/bambuddy#3825](https://github.com/maziggy/bambuddy/issues/3825)).
+- The prime tower was dropped when every AMS slot used the same filament preset, for example four PLA in different colours; it is now kept ([maziggy/bambuddy#3825](https://github.com/maziggy/bambuddy/issues/3825)).
+- The filament weight and length reported for a multi-colour print were those of the first filament only; they are now the total of all filaments ([maziggy/bambuddy#3764](https://github.com/maziggy/bambuddy/issues/3764)).
+- After a few slices in which the slicer stopped early, the App could stop answering altogether, health check included, until it was restarted ([maziggy/bambuddy#3805](https://github.com/maziggy/bambuddy/issues/3805)).
+
 ## [0.1.16] - 2026-12-08
 
 ### Changed
@@ -84,7 +100,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [0.1.3]
 - Fork from https://github.com/griffinmartin/ha-app-bambu-studio-api.
 
-[Unreleased]: https://github.com/giorgioparri/homeassistant-addons/compare/bambu-studio-api-v0.1.16...HEAD
+[Unreleased]: https://github.com/giorgioparri/homeassistant-addons/compare/bambu-studio-api-v0.1.17...HEAD
+[0.1.17]: https://github.com/giorgioparri/homeassistant-addons/compare/bambu-studio-api-v0.1.16...bambu-studio-api-v0.1.17
 [0.1.16]: https://github.com/giorgioparri/homeassistant-addons/compare/bambu-studio-api-v0.1.15...bambu-studio-api-v0.1.16
 [0.1.15]: https://github.com/giorgioparri/homeassistant-addons/compare/bambu-studio-api-v0.1.14...bambu-studio-api-v0.1.15
 [0.1.14]: https://github.com/giorgioparri/homeassistant-addons/compare/bambu-studio-api-v0.1.13...bambu-studio-api-v0.1.14
