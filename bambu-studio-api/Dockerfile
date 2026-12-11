@@ -17,7 +17,7 @@ ARG BAMBU_VERSION=02.09.02.65
 # Pinned by commit, not by branch name: the builder shares a GHA layer cache, so
 # cloning a moving branch could reuse a stale layer and ship the old wrapper.
 # Changing this value is what invalidates that layer.
-ARG UPSTREAM_SHA=0bb2332e44d2454df4d643424cbb0d19b4883581
+ARG UPSTREAM_SHA=c36e684eaa48a7d523065b0badb67a065ad63ea3
 # ---------------------------------------------------------------------------
 # Stage 1: build the Node wrapper + extract the Bambu Studio AppImage
 # ---------------------------------------------------------------------------
@@ -129,11 +129,16 @@ COPY --from=build /src/squashfs-root /app/squashfs-root
 # on the Bambu Studio variant (the wrapper is slicer-agnostic).
 # DATA_PATH=/data is bind-mounted to addon_configs/<slug>/data via the run
 # script's symlink, so profiles persist.
+# SLICER_FLAVOR=bambu turns on the wrapper's Bambu Studio CLI workarounds
+# (tree supports and prime tower, maziggy/bambuddy#3825). Unset means the
+# same, but upstream's Bambu Studio image sets it explicitly and so do we,
+# so the image does not depend on the wrapper's default.
 ENV PORT=3000 \
     ORCASLICER_PATH=/app/squashfs-root/AppRun \
     DATA_PATH=/data \
     BUNDLED_PROFILES_PATH=/app/squashfs-root/resources/profiles/BBL \
-    NODE_ENV=production
+    NODE_ENV=production \
+    SLICER_FLAVOR=bambu
 # HA add-on s6 service plumbing
 COPY rootfs /
 RUN chmod a+x /etc/services.d/bambu-studio-api/run \
