@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
   pull_request:
+    branches: [main]
 
 permissions:
   contents: read
@@ -16,13 +17,32 @@ jobs:
         run: |
           sudo apt-get update && sudo apt-get install -y shellcheck
           shellcheck -x -e SC1091,SC2154 \
-            */rootfs/etc/services.d/*/run \
-            */rootfs/etc/services.d/*/finish \
-            */test/*.sh
+            ./*/rootfs/etc/services.d/*/run \
+            ./*/rootfs/etc/services.d/*/finish \
+            ./*/test/*.sh
+
+  ruff:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # The only Python here is the Supervisor mock, whose interpreter is set in
+      # test/mock/Dockerfile. The exact ruff version is required-version in
+      # pyproject.toml, the same one that pins it on the desktop.
+      - name: Install ruff
+        run: pipx install "ruff$(python3 -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["tool"]["ruff"]["required-version"])')"
+      - run: ruff check .
+      - run: ruff format --check .
 
   yaml:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: pipx install yamllint
-      - run: yamllint bambuddy/config.yaml bambu-studio-api/config.yaml influxdb/config.yaml
+      - name: Install yamllint and actionlint
+        run: |
+          pipx install yamllint==1.38.0
+          pipx install actionlint-py==1.7.12.25
+      - run: yamllint .
+      # actionlint checks every run: block with shellcheck, and silently skips
+      # that check when shellcheck is missing: make sure it is there.
+      - run: shellcheck --version
+      - run: actionlint
