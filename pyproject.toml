@@ -1,0 +1,14 @@
+[tool.ruff]
+# Exact ruff version, read by the Lint workflow too: a newer ruff may change
+# the format and turn CI red on untouched code.
+required-version = "==0.17.7"
+target-version = "py314"
+line-length = 88
+
+[tool.ruff.lint]
+select = [
+    "E", "F", "W", "I", "UP", "B", "SIM", "ASYNC", "RUF",
+]
+ignore = [
+    "E501",
+]

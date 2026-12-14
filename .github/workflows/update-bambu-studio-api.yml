@@ -30,9 +30,9 @@ jobs:
           echo "AppImage URL found: '${HAS_APPIMAGE}'"
           if [ -z "$HAS_APPIMAGE" ]; then
             echo "No Ubuntu 24.04 AppImage for v${LATEST}, skipping."
-            echo "version=" >> $GITHUB_OUTPUT
+            echo "version=" >> "$GITHUB_OUTPUT"
           else
-            echo "version=$LATEST" >> $GITHUB_OUTPUT
+            echo "version=$LATEST" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Get current version from Dockerfile
@@ -40,16 +40,16 @@ jobs:
         run: |
           CURRENT=$(grep 'ARG BAMBU_VERSION=' bambu-studio-api/Dockerfile \
             | sed 's/ARG BAMBU_VERSION=//')
-          echo "version=$CURRENT" >> $GITHUB_OUTPUT
+          echo "version=$CURRENT" >> "$GITHUB_OUTPUT"
 
       - name: Compare versions
         id: compare
         run: |
           if [ -n "${{ steps.upstream.outputs.version }}" ] && \
              [ "${{ steps.upstream.outputs.version }}" != "${{ steps.current.outputs.version }}" ]; then
-            echo "update_needed=true" >> $GITHUB_OUTPUT
+            echo "update_needed=true" >> "$GITHUB_OUTPUT"
           else
-            echo "update_needed=false" >> $GITHUB_OUTPUT
+            echo "update_needed=false" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Update Dockerfile, config.yaml and CHANGELOG.md

@@ -1,3 +1,19 @@
-extends: relaxed
+# yamllint configuration, shared by all the Home Assistant repositories.
+extends: default
+
+ignore-from-file: .gitignore
+
 rules:
-  line-length: disable
+  # GitHub workflows and issue forms do not use the "---" document marker.
+  document-start: disable
+  # "on:" is a workflow key, not a boolean.
+  truthy:
+    allowed-values: ["true", "false"]
+    check-keys: false
+  # Shell lines and ${{ }} expressions in workflows stay on one line. Issue
+  # forms keep each markdown paragraph on a single line, since GitHub turns
+  # newlines into hard breaks.
+  line-length:
+    max: 150
+    ignore: |
+      .github/ISSUE_TEMPLATE/
