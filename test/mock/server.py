@@ -1,14 +1,16 @@
 import json
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
-OPTIONS = json.load(open("/mock/options.json"))
+with open("/mock/options.json") as f:
+    OPTIONS = json.load(f)
 
 # Port mapping as the Supervisor reports it under "network" in
 # /addons/self/info, which is where bashio::addon.port looks. Optional on
 # purpose: this mock is shared, and an App that never calls addon.port mounts
 # no file and gets an empty mapping, exactly as before.
 try:
-    NETWORK = json.load(open("/mock/network.json"))
+    with open("/mock/network.json") as f:
+        NETWORK = json.load(f)
 except FileNotFoundError:
     NETWORK = {}
 
@@ -27,7 +29,13 @@ class H(BaseHTTPRequestHandler):
         if p.startswith("/addons/self/options/config"):
             self._send(OPTIONS)
         elif p.startswith("/info"):
-            self._send({"timezone": "Europe/Rome", "supervisor": "test", "homeassistant": "2026.7.0"})
+            self._send(
+                {
+                    "timezone": "Europe/Rome",
+                    "supervisor": "test",
+                    "homeassistant": "2026.7.0",
+                }
+            )
         elif p.startswith("/core/info"):
             self._send({"version": "2026.7.0"})
         elif p.startswith("/addons/self/info"):
