@@ -5,6 +5,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-29
+
+### Changed
+- Updated BamBuddy to 1.4.1 (from 1.4.0): 14 new features, 58 fixes and four security updates. Most fixes are in the queue and the AMS: a job no longer starts before its filament is really there, a spool taken out or swapped no longer stays in its slot, and spool assignments are no longer deleted when the printer stops reporting an AMS for a while. New: copies of a plate and per-object placement in the Slice dialog, one file per plate for Slice all plates, stock by colour on the Inventory page, DYMO and 4 x 6 inch labels, and the interface in Czech. New columns are added automatically; there are no breaking API changes.
+
+  Full upstream release notes: https://github.com/maziggy/bambuddy/releases/tag/v1.4.1
+
+- **Timelapses now stay on the printer after archiving.** BamBuddy used to delete the printer's copy once the archive had it. To keep doing that, turn on Settings → General → Archive Settings → Delete timelapses from the printer after archiving. Do it on P1-series printers especially: their cards fill up quickly.
+- **A pause is no longer a "Printer Error" notification.** A pause set in the sliced file or made with the Pause button now sends the new Print Paused event, which is off by default: turn it on for each notification channel where you want it. Home Assistant automations that reacted to the old notification need updating.
+- **Jobs added through the API follow your print settings.** Options a script or the OrcaSlicer plugin leaves out, such as timelapse and bed levelling, now come from Settings → Print Queue instead of fixed defaults. Send an option to override it.
+- **A printer without its SD card gets no queue jobs.** A job for that printer waits with "No SD card", and an "Any model" job goes to another printer. The A1 and A1 mini, which have no card slot, are not affected.
+- **Built-in maintenance tasks can no longer be renamed through the API,** because renaming one lost its history. Custom tasks still can.
+- **Update the Bambu Studio API App to 0.1.18** if you slice from BamBuddy. It is needed to slice TPU 2.85 mm for the H3C, and it fixes filament preset settings that were ignored, which shows mostly on printers with more than one nozzle. BamBuddy 1.4.1 works with 0.1.17 as well, but without these.
+- **SpoolBuddy users should update the SpoolBuddy daemon** to get the faster tag search.
+
 ## [1.2.0] - 2026-12-12
 
 ### Changed
@@ -334,7 +349,8 @@ Shortly after the 1.0.11 release, a bug was found in the automatic timezone dete
 - Configurable bind address for multi-IP setups (e.g. IP alias to avoid port conflicts)
 - Configurable timezone and log level
 
-[Unreleased]: https://github.com/giorgioparri/homeassistant-addons/compare/bambuddy-v1.2.0...HEAD
+[Unreleased]: https://github.com/giorgioparri/homeassistant-addons/compare/bambuddy-v1.2.1...HEAD
+[1.2.1]: https://github.com/giorgioparri/homeassistant-addons/compare/bambuddy-v1.2.0...bambuddy-v1.2.1
 [1.2.0]: https://github.com/giorgioparri/homeassistant-addons/compare/bambuddy-v1.1.2...bambuddy-v1.2.0
 [1.1.2]: https://github.com/giorgioparri/homeassistant-addons/compare/bambuddy-v1.1.1...bambuddy-v1.1.2
 [1.1.1]: https://github.com/giorgioparri/homeassistant-addons/compare/bambuddy-v1.1.0...bambuddy-v1.1.1
