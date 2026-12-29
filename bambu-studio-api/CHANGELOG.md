@@ -5,6 +5,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.18] - 2026-12-29
+
+### Added
+- H3C and P3C: BamBuddy 1.4.1 can slice for the nozzles actually in the printer's rack. Before, every job was sliced for a single Standard nozzle, so an H3C refused TPU 2.85 mm, which prints only from its TPU nozzle. The printer must be online when you slice ([maziggy/bambuddy#3987](https://github.com/maziggy/bambuddy/issues/3987)).
+- E3D High Flow nozzles can now be sliced for, instead of being treated as Standard. BamBuddy will offer them from 1.4.2; until then nothing changes ([maziggy/bambuddy#4152](https://github.com/maziggy/bambuddy/issues/4152)).
+
+### Fixed
+- Some settings of the built-in Bambu filament presets were ignored, and a generic value was used instead. It shows mostly on printers with more than one nozzle (H2C, H2D, X2D, H3C, P3C): with Bambu PLA Matte on a P3C, for example, the retraction on a nozzle change was 0 instead of 10 mm, and idle nozzles were pre-heated to 220 instead of 210 °C. This applies whichever BamBuddy version you run; slice again any file you want to print with the right values ([maziggy/bambuddy#4157](https://github.com/maziggy/bambuddy/issues/4157)).
+
 ## [0.1.17] - 2026-12-11
 
 ### Changed
@@ -100,7 +109,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [0.1.3]
 - Fork from https://github.com/griffinmartin/ha-app-bambu-studio-api.
 
-[Unreleased]: https://github.com/giorgioparri/homeassistant-addons/compare/bambu-studio-api-v0.1.17...HEAD
+[Unreleased]: https://github.com/giorgioparri/homeassistant-addons/compare/bambu-studio-api-v0.1.18...HEAD
+[0.1.18]: https://github.com/giorgioparri/homeassistant-addons/compare/bambu-studio-api-v0.1.17...bambu-studio-api-v0.1.18
 [0.1.17]: https://github.com/giorgioparri/homeassistant-addons/compare/bambu-studio-api-v0.1.16...bambu-studio-api-v0.1.17
 [0.1.16]: https://github.com/giorgioparri/homeassistant-addons/compare/bambu-studio-api-v0.1.15...bambu-studio-api-v0.1.16
 [0.1.15]: https://github.com/giorgioparri/homeassistant-addons/compare/bambu-studio-api-v0.1.14...bambu-studio-api-v0.1.15

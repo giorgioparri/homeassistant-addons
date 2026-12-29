@@ -17,7 +17,7 @@ ARG BAMBU_VERSION=02.09.02.65
 # Pinned by commit, not by branch name: the builder shares a GHA layer cache, so
 # cloning a moving branch could reuse a stale layer and ship the old wrapper.
 # Changing this value is what invalidates that layer.
-ARG UPSTREAM_SHA=c36e684eaa48a7d523065b0badb67a065ad63ea3
+ARG UPSTREAM_SHA=80fb7a7bc9dc76b98ce39d29ef45ecc69b0da5ab
 # ---------------------------------------------------------------------------
 # Stage 1: build the Node wrapper + extract the Bambu Studio AppImage
 # ---------------------------------------------------------------------------
